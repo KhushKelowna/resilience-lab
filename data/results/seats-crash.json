@@ -1,0 +1,182 @@
+{
+  "experiment": "seats-crash",
+  "measuredAt": "2026-12-23T15:41:15.241Z",
+  "environment": "a Linux cloud container with 4 cores",
+  "k6": "v2.4.0",
+  "without": {
+    "visits": 962,
+    "duringFault": {
+      "good": 290,
+      "slow": 0,
+      "refused": 0,
+      "failed": 160,
+      "left": 0,
+      "total": 450
+    },
+    "medianMs": 68,
+    "p95Ms": 326,
+    "chargedTwice": 0,
+    "chargedWithoutTicket": 8,
+    "recoverySeconds": 0,
+    "checks": [
+      {
+        "id": "browsing",
+        "passed": false,
+        "value": 0.662125340599455,
+        "measured": "66.2%"
+      },
+      {
+        "id": "orders",
+        "passed": false,
+        "value": 0.5662650602409639,
+        "measured": "56.6%"
+      },
+      {
+        "id": "charged-once",
+        "passed": true,
+        "value": 0,
+        "measured": "0 people"
+      },
+      {
+        "id": "charged-with-ticket",
+        "passed": false,
+        "value": 8,
+        "measured": "8 people"
+      },
+      {
+        "id": "no-ticket-unpaid",
+        "passed": true,
+        "value": 0,
+        "measured": "0 tickets"
+      },
+      {
+        "id": "recovery",
+        "passed": true,
+        "value": 0,
+        "measured": "0 seconds"
+      }
+    ],
+    "goodPerSecond": [
+      1,
+      1,
+      1,
+      1,
+      0.8709677419354839,
+      0,
+      1,
+      0.9,
+      0,
+      1,
+      0.9,
+      0,
+      1,
+      0.9333333333333333,
+      0,
+      1,
+      0.9666666666666667,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "with": {
+    "visits": 961,
+    "duringFault": {
+      "good": 410,
+      "slow": 40,
+      "refused": 0,
+      "failed": 0,
+      "left": 0,
+      "total": 450
+    },
+    "medianMs": 69,
+    "p95Ms": 1681,
+    "chargedTwice": 0,
+    "chargedWithoutTicket": 0,
+    "recoverySeconds": 0,
+    "checks": [
+      {
+        "id": "browsing",
+        "passed": true,
+        "value": 1,
+        "measured": "100%"
+      },
+      {
+        "id": "orders",
+        "passed": true,
+        "value": 1,
+        "measured": "100%"
+      },
+      {
+        "id": "charged-once",
+        "passed": true,
+        "value": 0,
+        "measured": "0 people"
+      },
+      {
+        "id": "charged-with-ticket",
+        "passed": true,
+        "value": 0,
+        "measured": "0 people"
+      },
+      {
+        "id": "no-ticket-unpaid",
+        "passed": true,
+        "value": 0,
+        "measured": "0 tickets"
+      },
+      {
+        "id": "recovery",
+        "passed": true,
+        "value": 0,
+        "measured": "0 seconds"
+      }
+    ],
+    "goodPerSecond": [
+      1,
+      1,
+      1,
+      1,
+      0.9666666666666667,
+      0.8,
+      1,
+      0.9666666666666667,
+      0.7666666666666667,
+      1,
+      0.9,
+      0.8333333333333334,
+      1,
+      0.9,
+      0.7666666666666667,
+      1,
+      0.9,
+      0.8333333333333334,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

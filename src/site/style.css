@@ -1,0 +1,459 @@
+:root {
+  --coral: #ff7a4d;
+  --cream: #fff4e0;
+  --ink: #1f1235;
+  --soft: #574a6b;
+  --teal: #00705e;
+  --red: #b9142f;
+  --amber: #ffc24b;
+  --line: #e6d3b8;
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--cream);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2 {
+  font-family: "Dela Gothic One", "Instrument Sans Variable", sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.stage-area {
+  background: var(--coral);
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+.stage-area > * {
+  max-width: 82rem;
+  margin-inline: auto;
+}
+.intro {
+  display: grid;
+  gap: 0.6rem;
+}
+h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+}
+.intro p {
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+.faults {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.faults button {
+  flex: 1 1 auto;
+  min-height: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+}
+.faults button:hover {
+  background: #3a2a5e;
+}
+.faults button[aria-pressed="true"] {
+  background: var(--amber);
+  color: var(--ink);
+}
+.stage {
+  margin-top: 1.25rem;
+  scroll-margin-top: 0.75rem;
+}
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.quiet {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.shops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.shop {
+  background: var(--cream);
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+.shop header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.9rem 1.1rem 0.3rem;
+}
+.shop h2 {
+  font-size: 1.3rem;
+}
+.shop header p {
+  color: var(--soft);
+}
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  padding: 0 1.1rem 0.7rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.services span {
+  font-weight: 400;
+  color: var(--soft);
+}
+.services .bad span,
+.services .paused span {
+  font-weight: 600;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.3rem;
+}
+.services .bad span {
+  background: var(--red);
+  color: #fff;
+}
+.services .paused span {
+  background: var(--amber);
+  color: var(--ink);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 34vh, 20rem);
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0.8rem 1.1rem 0.4rem;
+  gap: 0.5rem 1rem;
+}
+.counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.counts dt {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--soft);
+}
+.counts dd {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.counts .alarm dd {
+  color: var(--red);
+}
+.timeline {
+  padding: 0.4rem 1.1rem 1rem;
+}
+.timeline svg {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+}
+.timeline .fault {
+  fill: #ffd9c2;
+}
+.timeline .good {
+  fill: var(--teal);
+}
+.timeline .poor {
+  fill: var(--red);
+}
+.timeline figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.result {
+  padding: 1rem 1.1rem 1.2rem;
+  background: #ffe9cb;
+}
+.result h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr auto;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.checks .pass strong {
+  color: var(--teal);
+}
+.checks .fail strong {
+  color: var(--red);
+}
+.checks .measured {
+  font-weight: 600;
+  text-align: right;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  border-radius: 50% 50% 0.2rem 0.2rem;
+  vertical-align: -0.05rem;
+  background: var(--swatch);
+}
+.legend .waiting::before {
+  background: linear-gradient(90deg, #3a2a5e, #d3203f);
+  width: 1.6rem;
+  border-radius: 0.3rem;
+}
+.legend .served {
+  --swatch: #00806b;
+}
+.legend .left {
+  --swatch: #d3203f;
+}
+.legend .busy {
+  --swatch: var(--amber);
+}
+.legend .ghost::before {
+  background: var(--coral);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.wide {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 4rem) 0;
+}
+.wide h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+}
+.lead {
+  max-width: 44rem;
+  margin: 0.9rem 0 1.6rem;
+  font-size: 1.125rem;
+}
+.scroll {
+  overflow-x: auto;
+  /* Keeps the focus ring visible. */
+  padding: 4px;
+  margin: -4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+thead th {
+  font-weight: 600;
+  vertical-align: bottom;
+}
+tbody th span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.grid {
+  min-width: 60rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0.35rem;
+  margin: -0.35rem;
+}
+.grid th {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  line-height: 1.3;
+}
+.grid tr > :first-child {
+  width: 26%;
+}
+.grid td {
+  height: 1px;
+}
+.grid button {
+  width: 100%;
+  height: 100%;
+  min-height: 4.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  text-align: left;
+  line-height: 1.3;
+  font-size: 0.9375rem;
+}
+.grid .fine {
+  background: #f7e4c6;
+  color: var(--soft);
+}
+.grid .breaks {
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+}
+.grid button:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.grid button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.real {
+  min-width: 40rem;
+}
+.real th,
+.real td {
+  padding: 0.75rem 1rem 0.75rem 0;
+}
+.real tbody tr {
+  border-top: 1px solid var(--line);
+}
+.real td {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.real td.measured {
+  font-weight: 700;
+}
+.real thead tr:last-child th {
+  font-weight: 400;
+  color: var(--soft);
+  padding-top: 0;
+}
+.real thead tr:first-child th {
+  padding-bottom: 0.1rem;
+}
+.note {
+  max-width: 44rem;
+  margin-top: 1rem;
+  color: var(--soft);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem 2.5rem;
+  margin-top: 1.2rem;
+}
+footer {
+  max-width: 90rem;
+  margin: clamp(3rem, 7vw, 5rem) auto 0;
+  padding: 1.5rem clamp(1rem, 4vw, 4rem) 2.5rem;
+}
+
+@media (max-width: 52rem) {
+  .shops {
+    grid-template-columns: 1fr;
+  }
+  canvas {
+    height: 8.5rem;
+  }
+  .timeline svg {
+    height: 1.6rem;
+  }
+  .faults button {
+    flex: 1 1 45%;
+    padding-inline: 0.75rem;
+    line-height: 1.25;
+  }
+  .counts {
+    padding-inline: 0.9rem;
+    gap: 0.5rem;
+  }
+  .counts dd {
+    font-size: 1.35rem;
+  }
+  .counts dt {
+    font-size: 0.8125rem;
+  }
+  .grid {
+    min-width: 47rem;
+  }
+  .grid tr > :first-child {
+    width: 9rem;
+  }
+  .grid tbody th span {
+    font-size: 0.8125rem;
+  }
+  .real {
+    min-width: 0;
+  }
+  .real th,
+  .real td {
+    padding-right: 0.6rem;
+  }
+  .real td {
+    font-size: 1.0625rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
